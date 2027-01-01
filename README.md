@@ -7,16 +7,16 @@
 <p align="center">Speak or type in English. Compare your original words with a smoother version and hear either one read aloud.</p>
 
 <p align="center">
-  <strong><a href="https://fluentcall.netlify.app/">Open FluentCall</a></strong>
+  <strong><a href="https://aayussh12.github.io/FluentCall/">Open FluentCall</a></strong>
   &nbsp; · &nbsp;
   <a href="docs/USER_MANUAL.md">Read the user manual</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/Aayussh12/FluentCall/raw/refs/heads/main/docs/FluentCall-User-Manual.pdf">Download the PDF</a>
+  <a href="https://aayussh12.github.io/FluentCall/docs/FluentCall-User-Manual.pdf">Printable PDF</a>
 </p>
 
 ## Start in under a minute
 
-Open **[fluentcall.netlify.app](https://fluentcall.netlify.app/)** in Chrome. No account, installation, or API key is needed.
+Open **[aayussh12.github.io/FluentCall/](https://aayussh12.github.io/FluentCall/)** in Chrome. No account, installation, or API key is needed. You can also use the [backup site](https://fluentcall.netlify.app/).
 
 1. Select **Try a sample** to compare two versions without using your microphone. Select **Exit sample** when you finish.
 2. Type in **Original**, or choose your English variant and select **Start speaking**. Allow microphone access only if you want to dictate.

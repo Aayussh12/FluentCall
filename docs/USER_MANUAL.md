@@ -1,6 +1,6 @@
 # FluentCall user manual
 
-**[Open the voice studio](https://fluentcall.netlify.app/)**  ·  [Download the printable PDF](https://github.com/Aayussh12/FluentCall/raw/refs/heads/main/docs/FluentCall-User-Manual.pdf)  ·  [Project overview](../README.md)
+**[Open the voice studio](https://aayussh12.github.io/FluentCall/)**  ·  [Printable PDF](https://aayussh12.github.io/FluentCall/docs/FluentCall-User-Manual.pdf)  ·  [Project overview](../README.md)
 
 Use the sample to try playback without a mic, or skip straight to the section you need.
 
@@ -13,7 +13,7 @@ Use the sample to try playback without a mic, or skip straight to the section yo
 
 FluentCall removes common fillers and repetitions from English text, then lets you hear the result in a synthetic voice. Open it in Chrome. You can type without a microphone, account or API key.
 
-**[https://fluentcall.netlify.app/](https://fluentcall.netlify.app/)**
+**[https://aayussh12.github.io/FluentCall/](https://aayussh12.github.io/FluentCall/)**
 
 ### Try the built-in sample
 

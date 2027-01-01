@@ -98,7 +98,7 @@ textarea::placeholder,#smoothed:empty::before{color:var(--soft);opacity:1}
 .output .listen{color:var(--blue)}
 footer{justify-content:center;gap:8px;padding:26px 0 33px;color:var(--soft);font-size:.875rem}
 footer svg{width:17px;height:17px}
-footer button{margin-left:3px;color:#a5bade;text-decoration:underline;text-decoration-color:#61708d;text-underline-offset:3px}
+footer button,footer a{margin-left:3px;color:#a5bade;text-decoration:underline;text-decoration-color:#61708d;text-underline-offset:3px;white-space:nowrap}
 dialog{border:1px solid #354059;border-radius:20px;padding:30px;background:#131a27;color:var(--ink);width:min(calc(100% - 32px),520px);max-height:88dvh;box-shadow:0 20px 80px #0008}
 dialog::backdrop{background:#020610bd;backdrop-filter:blur(6px)}
 dialog h2{margin:0 0 16px}
