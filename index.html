@@ -1,91 +1,139 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="Fluent Call is an accessibility-focused speech fluency assistant prototype.">
-<title>Fluent Call — Speak with confidence</title>
-<style>
-:root{color-scheme:dark;--bg:#080d18;--panel:#101a2b;--panel2:#142239;--line:#263650;--muted:#94a6c2;--text:#edf4ff;--cyan:#64e4d3;--blue:#79a8ff;--danger:#ff7b89}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#172c4a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;font-weight:700;transition:.18s}button:disabled{opacity:.45;cursor:not-allowed}
-.wrap{max-width:1120px;margin:auto;padding:28px 22px 60px}.nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:48px}.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:800;letter-spacing:-.5px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07131e;font-weight:900;font-size:20px}.pill{border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:6px 11px;font-size:12px}
-.hero{max-width:720px;margin-bottom:30px}.eyebrow{color:var(--cyan);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.02;letter-spacing:-3px;margin:13px 0 16px}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;max-width:620px;margin:0}
-.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.8fr);gap:18px}.card{background:linear-gradient(155deg,rgba(20,34,57,.96),rgba(13,22,37,.96));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0002}.card h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 18px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.primary{background:var(--cyan);color:#07151b}.secondary{background:#233650;color:var(--text);border:1px solid #38506f}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.status{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:17px 0}.dot{width:9px;height:9px;border-radius:50%;background:#71829c}.dot.live{background:var(--cyan);box-shadow:0 0 0 5px #64e4d322}.wave{height:62px;display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0 18px}.wave i{width:4px;border-radius:5px;height:12px;background:linear-gradient(var(--cyan),var(--blue));opacity:.7}.wave.active i{animation:pulse .7s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.12s}.wave i:nth-child(4n){animation-delay:.24s}@keyframes pulse{to{height:48px;opacity:1}}
-label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-bottom:7px}textarea{width:100%;min-height:130px;resize:vertical;background:#091321;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--text);outline:none}textarea:focus,select:focus{border-color:var(--cyan)}.output{background:#0b1726;border:1px solid #254457;border-radius:13px;padding:14px;min-height:94px;color:#d9fff8;white-space:pre-wrap}.field{margin:16px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#091321;color:var(--text)}
-.note{border-left:3px solid var(--blue);padding:10px 12px;background:#15253a;border-radius:0 10px 10px 0;color:#b9c9df;font-size:12px;margin-top:16px}.side{display:flex;flex-direction:column;gap:18px}.feature{display:flex;gap:12px;margin:14px 0}.ico{width:34px;height:34px;flex:none;border-radius:10px;background:#1b3445;color:var(--cyan);display:grid;place-items:center;font-weight:800}.feature b{display:block;font-size:13px}.feature span{color:var(--muted);font-size:12px}.switchrow{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.switchrow input{accent-color:var(--cyan)}.footer{color:#687d9c;text-align:center;font-size:12px;margin-top:28px}.tiny{font-size:11px;color:#7e91ae}
-@media(max-width:800px){.grid{grid-template-columns:1fr}.nav{margin-bottom:35px}.hero h1{letter-spacing:-2px}.wrap{padding:20px 15px 40px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090c13">
+  <meta name="description" content="Speak or type in English. FluentCall smooths repeated words and fillers, shows both transcripts, and reads your message aloud.">
+  <title>FluentCall – Voice studio</title>
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css">
+  <script src="smooth.js" defer></script>
+  <script src="wave.js" defer></script>
+  <script src="studio.js" defer></script>
 </head>
-<body><main class="wrap">
-<header class="nav"><div class="brand"><div class="logo">F</div>Fluent Call</div><span class="pill">BROWSER PROTOTYPE · v0.1</span></header>
-<section class="hero"><div class="eyebrow">Communication, without the pressure</div><h1>Your words.<br><span>Your voice.</span> Your pace.</h1><p>An accessibility-focused speech fluency assistant. Try the text cleaner, or use your browser's speech recognition for a hands-free demo.</p></section>
-<div class="grid">
-<section class="card">
-<h2>Speech workspace</h2><p class="sub">Start with text, or enable live microphone input.</p>
-<div class="status"><span class="dot" id="dot"></span><span id="status" role="status" aria-live="polite">Ready when you are</span></div>
-<div class="wave" id="wave" aria-hidden="true"></div>
-<div class="toolbar"><button class="primary" id="listen">● Start listening</button><button class="secondary" id="stop" disabled>Stop</button><button class="ghost" id="clear">Clear</button></div>
-<div class="field"><label for="source">WHAT YOU WANT TO SAY</label><textarea id="source" placeholder="Type a sentence with repetitions or filler words, or start listening…"></textarea></div>
-<div class="row"><button class="primary" id="clean">Make it smoother →</button><label class="switchrow"><input type="checkbox" id="speak" checked> Read result aloud</label></div>
-<div class="field"><label for="result">FLUENT VERSION · REVIEW BEFORE SPEAKING</label><div class="output" id="result" aria-live="polite">Your refined sentence will appear here.</div></div>
-<div class="toolbar"><button class="secondary" id="say" disabled>▶ Speak result</button><button class="ghost" id="copy" disabled>Copy text</button></div>
-<div class="note">This prototype uses simple, transparent text-cleanup rules. It does not diagnose stuttering, clone your voice, or guarantee that every edit preserves your intended meaning. Always review the result before sharing it.</div>
-</section>
-<aside class="side">
-<section class="card"><h2>Personal controls</h2><p class="sub">Choose how lightly the text is edited.</p>
-<div class="field"><label for="mode">CLEANUP LEVEL</label><select class="select" id="mode"><option value="light">Light — remove obvious repeated words</option><option value="balanced" selected>Balanced — repetitions and common fillers</option><option value="minimal">Minimal — only exact repeated words</option></select></div>
-<div class="field"><label for="voice">SPEECH VOICE</label><select class="select" id="voice"><option value="">System default voice</option></select></div>
-<p class="tiny">Voice options depend on your browser and device. Speech output is synthetic system speech, not a copy of your voice.</p></section>
-<section class="card"><h2>How it works</h2>
-<div class="feature"><div class="ico">1</div><div><b>Capture</b><span>Type a sentence or use browser speech recognition.</span></div></div>
-<div class="feature"><div class="ico">2</div><div><b>Refine</b><span>Review a lightly cleaned version of your words.</span></div></div>
-<div class="feature"><div class="ico">3</div><div><b>Listen</b><span>Play the result using a voice available on your device.</span></div></div>
-</section>
-<section class="card"><h2>Privacy-first demo</h2><p class="sub" style="margin-bottom:0">No account or API key is required. Text cleanup runs in this page. Microphone recognition and speech playback are provided by your browser; browser vendors may process audio according to their own policies. Use a secure HTTPS connection.</p></section>
-</aside>
-</div>
-<footer class="footer">Fluent Call · An open-source accessibility prototype · Built with web platform APIs</footer>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-const source=$('source'),result=$('result'),listen=$('listen'),stop=$('stop'),dot=$('dot'),status=$('status'),wave=$('wave');
-let recognition=null,finalTranscript='';
-function setStatus(text,live=false){status.textContent=text;dot.classList.toggle('live',live);wave.classList.toggle('active',live)}
-function cleanup(text,mode){
- let s=text.replace(/\s+/g,' ').trim();
- if(!s)return '';
- if(mode==='minimal') return s.replace(/\b([\w']+)(?:\s+\1\b)+/gi,'$1');
- const fillers=mode==='light'?[]:['um','uh','erm','hmm','you know','like'];
- if(fillers.length){const re=new RegExp('(^|[,\s])(?:'+fillers.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?:[,\s]+)?','gi');s=s.replace(re,'$1')}
- s=s.replace(/\b([\w']+)(?:\s+\1\b)+/gi,'$1');
- s=s.replace(/\s+([,.!?])/g,'$1').replace(/([,.!?])(?=\S)/g,'$1 ');
- s=s.replace(/\s{2,}/g,' ').trim();
- if(s) s=s.charAt(0).toUpperCase()+s.slice(1);
- return s;
-}
-function render(){const text=cleanup(source.value,$('mode').value);result.textContent=text||'Nothing to refine yet.';$('say').disabled=!text;$('copy').disabled=!text;return text}
-$('clean').addEventListener('click',()=>{const text=render();if(text&&$('speak').checked)speak(text)});
-function populateVoices(){const select=$('voice');const chosen=select.value;select.innerHTML='<option value="">System default voice</option>';if(!('speechSynthesis'in window))return; speechSynthesis.getVoices().forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';select.appendChild(o)});select.value=chosen}
-function speak(text){if(!('speechSynthesis'in window)){setStatus('Speech playback is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const voices=speechSynthesis.getVoices();if($('voice').value!=='')u.voice=voices[Number($('voice').value)]||null;u.onstart=()=>setStatus('Speaking refined text');u.onend=()=>setStatus('Ready when you are');speechSynthesis.speak(u)}
-$('say').addEventListener('click',()=>speak(result.textContent));
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(result.textContent);setStatus('Copied to clipboard')}catch(e){setStatus('Clipboard access unavailable — select and copy the text')}});
-$('clear').addEventListener('click',()=>{source.value='';result.textContent='Your refined sentence will appear here.';$('say').disabled=true;$('copy').disabled=true;finalTranscript='';if(recognition)recognition.stop();setStatus('Ready when you are')});
-$('mode').addEventListener('change',render);
-function stopListening(){if(recognition){recognition.stop();recognition=null}listen.disabled=false;stop.disabled=true;setStatus('Listening stopped')}
-listen.addEventListener('click',()=>{
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){setStatus('Speech recognition is not supported here. Try Chrome or Edge, or type your sentence below.');return}
- if(!window.isSecureContext){setStatus('Microphone access requires HTTPS or localhost.');return}
- recognition=new SR();recognition.continuous=true;recognition.interimResults=true;recognition.lang=navigator.language||'en-US';finalTranscript=source.value.trim();
- recognition.onstart=()=>{listen.disabled=true;stop.disabled=false;setStatus('Listening — speak at your own pace',true)};
- recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalTranscript+=(finalTranscript?' ':'')+t;else interim+=t}source.value=(finalTranscript+(interim?' '+interim:'')).trim();render()};
- recognition.onerror=e=>{setStatus('Microphone issue: '+e.error+'. You can type instead.');listen.disabled=false;stop.disabled=true};
- recognition.onend=()=>{recognition=null;listen.disabled=false;stop.disabled=true;setStatus('Capture complete — review your words');render()};
- try{recognition.start()}catch(e){setStatus('Could not start microphone. Please try again.')}
-});
-stop.addEventListener('click',stopListening);
-if('speechSynthesis'in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices}
-for(let i=0;i<35;i++){const bar=document.createElement('i');bar.style.height=(10+Math.round(Math.abs(Math.sin(i*2.4))*26))+'px';wave.appendChild(bar)}
-</script>
-</body></html>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="13" rx="3.5"/><path d="M5 10.5v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="m9 4 1-2h4l1 2 2 1.2 2.3-.2 2 3.5L20 10.4v3.2l1.3 1.9-2 3.5-2.3-.2-2 1.2-1 2h-4l-1-2-2-1.2-2.3.2-2-3.5L4 13.6v-3.2L2.7 8.5l2-3.5 2.3.2Z"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 5-3.5q1-.5 1 .7v9.6q0 1.2-1 .7L16 14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.8q0-3.2 2.9-1.6l12 7.2q2.6 1.6 0 3.2l-12 7.2Q5 22.4 5 19.2Z"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="speed" viewBox="0 0 24 24"><path d="M3.5 18a10 10 0 1 1 17 0H3.5ZM12 14l4-6"/><circle cx="12" cy="14" r="1"/></symbol>
+    <symbol id="text" viewBox="0 0 24 24"><path d="M3 5h18M3 10h13M3 15h18M3 20h9"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3c.9 6.7 2.4 8.2 9 9-6.6.8-8.1 2.3-9 9-.8-6.7-2.3-8.2-9-9 6.7-.8 8.2-2.3 9-9ZM19 1v6M16 4h6M20 17v4M18 19h4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4A2 2 0 0 0 13.5 2h-9A2.5 2.5 0 0 0 2 4.5v9a2 2 0 0 0 2 2H5"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 14q.1 1 1.5 1h8q1.4 0 1.5-1l1-14M10 10v7m4-7v7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3.1 8.7-8 11-4.9-2.3-8-6-8-11V5ZM8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+  <header><div class="wrap top">
+    <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="brandInk" x1="0" x2="1" y1="0" y2="0.8"><stop stop-color="#68e3ff"/><stop offset=".58" stop-color="#529aff"/><stop offset="1" stop-color="#746fff"/></linearGradient></defs><path d="M3 15v5M10 9v16M17 3v28M24 8v16M31 14v6" stroke="url(#brandInk)" stroke-width="4.4"/></svg>FluentCall</div>
+    <nav aria-label="Studio tools">
+      <button data-dialog="setup"><svg><use href="#video"/></svg>Call setup</button>
+      <span class="divider"></span>
+      <button class="square" data-dialog="settings" title="Settings" aria-label="Settings"><svg><use href="#gear"/></svg></button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>Voice studio</h1><p>Smooth out fillers and repeated words as you speak.</p></div>
+      <button id="sample" class="sample"><svg><use href="#play"/></svg><span>Try a sample</span></button>
+    </div>
+    <section class="console" aria-label="Voice controls">
+      <div class="stage">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="meta">
+          <div class="state"><i></i><span id="status" role="status">Ready</span><span class="divider"></span><time id="timer">00:00</time></div>
+          <label class="toggle" title="Read each finished phrase aloud"><span>Auto-play</span><input id="auto" type="checkbox" role="switch" checked><i></i></label>
+        </div>
+        <button id="power" aria-pressed="false" aria-describedby="privacyNote">
+          <span class="orb"><svg><use href="#mic"/></svg></span>
+          <span id="powerText">Start speaking</span>
+        </button>
+      </div>
+      <div class="controls">
+        <label class="dropdown" title="Spoken English variant">
+          <svg><use href="#globe"/></svg>
+          <select id="language" aria-label="Spoken English variant">
+            <option value="en-US">English (US)</option><option value="en-GB">English (UK)</option>
+            <option value="en-IN">English (India)</option><option value="en-AU">English (AU)</option>
+            <option value="en-CA">English (CA)</option><option value="en-NZ">English (NZ)</option>
+            <option value="en-ZA">English (ZA)</option><option value="en-PH">English (PH)</option>
+          </select><svg class="chev"><use href="#down"/></svg>
+        </label>
+        <span class="divider"></span>
+        <label class="dropdown" title="Output voice">
+          <svg><use href="#sound"/></svg>
+          <select id="voice" aria-label="Output voice"><option value="">Default voice</option></select><svg class="chev"><use href="#down"/></svg>
+        </label>
+        <span class="divider"></span>
+        <label class="dropdown" title="Playback speed">
+          <svg><use href="#speed"/></svg>
+          <select id="speed" aria-label="Playback speed">
+            <option value="0.75">0.75× speed</option><option value="0.9">0.9× speed</option><option value="1" selected>1× speed</option><option value="1.1">1.1× speed</option><option value="1.25">1.25× speed</option><option value="1.5">1.5× speed</option>
+          </select><svg class="chev"><use href="#down"/></svg>
+        </label>
+      </div>
+    </section>
+    <div id="notice" role="alert" hidden><span id="noticeText"></span> <button id="localHelp" hidden>On-device options</button></div>
+    <section aria-labelledby="transcriptHeading">
+      <div class="sectionTitle">
+        <h2 id="transcriptHeading">Transcript</h2>
+        <button id="clear" disabled><svg><use href="#trash"/></svg>Clear</button>
+      </div>
+      <div class="panels">
+        <article>
+          <div class="panelHeading"><h3><svg><use href="#text"/></svg><label for="original">Original</label></h3><button class="square" id="copyRaw" title="Copy original" aria-label="Copy original" disabled><svg><use href="#copy"/></svg></button></div>
+          <textarea id="original" autocomplete="off" spellcheck="false" maxlength="20000" placeholder="Speak or type here…" rows="3"></textarea>
+          <div class="panelFoot"><span id="rawCount">0 words</span><button class="listen" id="playRaw" disabled aria-label="Listen to original"><svg><use href="#play"/></svg><span>Listen</span></button></div>
+        </article>
+        <article class="output">
+          <div class="panelHeading"><h3><svg><use href="#spark"/></svg>Smoothed</h3><button class="square" id="copyClean" title="Copy smoothed text" aria-label="Copy smoothed text" disabled><svg><use href="#copy"/></svg></button></div>
+          <div id="smoothed" role="region" tabindex="0" aria-label="Smoothed text" aria-live="polite" data-hint="Your smoothed speech will appear here."></div>
+          <div class="panelFoot"><span id="cleanCount">0 words</span><button class="listen" id="playClean" disabled aria-label="Listen to smoothed text"><svg><use href="#play"/></svg><span>Listen</span></button></div>
+        </article>
+      </div>
+    </section>
+    <footer id="privacyNote"><svg><use href="#shield"/></svg><span>FluentCall doesn’t save audio or transcripts. <button data-dialog="privacy">Privacy details</button></span></footer>
+  </main>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <h2 id="settingsTitle">Speech settings</h2>
+    <div id="localOptions" hidden>
+      <h3>On-device recognition</h3>
+      <p id="localInfo" role="status"></p>
+      <button id="useLocal" class="sample" hidden></button>
+    </div>
+    <label class="toggle row"><span>Remove fillers<small>Skip sounds like “um”, “uh” and “erm”.</small></span><input id="fillers" type="checkbox" role="switch" checked><i></i></label>
+    <label class="toggle row"><span>Smooth repetitions<small>Combine repeated sounds, words and short phrases. Turn this off to keep intentional repeats.</small></span><input id="repeats" type="checkbox" role="switch" checked><i></i></label>
+    <h3>Auto-play</h3>
+    <p>When auto-play is on, pause after each phrase. The mic pauses during playback and resumes afterward. Turn it off for continuous transcription.</p>
+    <button class="action" data-close>Done</button>
+  </dialog>
+  <dialog id="privacy" aria-labelledby="privacyTitle">
+    <h2 id="privacyTitle">Speech and privacy</h2>
+    <p>FluentCall smooths text in this tab and keeps no recording or transcript history. Use Clear to erase the text.</p>
+    <p>By default, your browser may send mic audio to its speech service. Where supported, choose on-device recognition in Settings to transcribe locally. Some voices still send text to an online service for playback.</p>
+    <p>Type with the microphone off to smooth text without using speech recognition. Playback is optional. Review the result before sharing it.</p>
+    <button class="action" data-close>Got it</button>
+  </dialog>
+  <dialog id="setup" aria-labelledby="setupTitle">
+    <h2 id="setupTitle">Use FluentCall on a call</h2>
+    <p>FluentCall plays through your speakers or headphones. To send its voice into Meet, Zoom or Teams, use a virtual audio cable on a computer.</p>
+    <ol>
+      <li>Install <a href="https://vb-audio.com/Cable/" target="_blank" rel="noopener noreferrer">VB-CABLE</a> on Windows or <a href="https://existential.audio/blackhole/" target="_blank" rel="noopener noreferrer">BlackHole</a> on Mac.</li>
+      <li>Keep your physical mic as Chrome’s input. Route the playback audio to <strong>CABLE Input</strong> or <strong>BlackHole</strong> in your sound settings.</li>
+      <li>Choose <strong>CABLE Output</strong> or <strong>BlackHole</strong> as your meeting microphone. Keep meeting sound on headphones and use a separate meeting app if Chrome shares its output across tabs.</li>
+      <li>Turn on auto-play and test with a sample. Check the meeting’s mic level before joining. Other sounds on the same cable can be heard on the call.</li>
+    </ol>
+    <button class="action" data-close>Done</button>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

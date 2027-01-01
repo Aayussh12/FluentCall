@@ -1,66 +1,85 @@
-# Fluent Call
+<p align="center">
+  <img src="icon-192.png" alt="" width="76" height="76">
+</p>
 
-**Your words. Your voice. Your pace.**
+<h1 align="center">FluentCall</h1>
 
-Fluent Call is an accessibility-focused speech fluency assistant prototype. It provides a browser workspace for capturing speech, applying conservative text-cleanup rules, reviewing the result, and listening to it with a device-provided voice.
+<p align="center">Speak or type in English. Compare your original words with a smoother version and hear either one read aloud.</p>
 
-## Try the app
+<p align="center">
+  <strong><a href="https://fluentcall.netlify.app/">Open FluentCall</a></strong>
+  &nbsp; · &nbsp;
+  <a href="docs/USER_MANUAL.md">Read the user manual</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Aayussh12/FluentCall/raw/refs/heads/main/docs/FluentCall-User-Manual.pdf">Download the PDF</a>
+</p>
 
-After GitHub Pages deployment, open:
+## Start in under a minute
 
-**https://aayussh12.github.io/FluentCall/**
+Open **[fluentcall.netlify.app](https://fluentcall.netlify.app/)** in Chrome. No account, installation, or API key is needed.
 
-No account or API key is required. Use HTTPS and grant microphone permission when prompted. Chrome or Edge desktop is recommended for speech recognition support.
+1. Select **Try a sample** to compare two versions without using your microphone. Select **Exit sample** when you finish.
+2. Type in **Original**, or choose your English variant and select **Start speaking**. Allow microphone access only if you want to dictate.
+3. Compare **Original** and **Smoothed**. Stop the session to edit the original. Select **Listen** to hear either panel or use its copy button to keep the text.
 
-## Features
+| Original | Smoothed |
+| --- | --- |
+| Um, can we can we meet at three? | Can we meet at three? |
+| I-I-I need to, to, um, uh, go to the, the pharmacy before it closes. | I need to go to the pharmacy before it closes. |
 
-- Browser-based microphone transcription where the Web Speech API is supported.
-- Editable speech input and transcript.
-- User-selectable cleanup levels for repeated words and common fillers.
-- Review-first output: the app does not silently replace what the user said.
-- Text-to-speech playback using voices available on the device.
-- Responsive interface; no app-specific backend required for this prototype.
+**For continuous captions**, switch off **Auto-play** before starting. With it on, the app pauses the mic while reading each finished phrase, then resumes listening. Wait for **Listening** before continuing.
+
+## What you can control
+
+- Choose a spoken English variant, an available output voice, and a playback speed.
+- In **Settings**, switch **Remove fillers** and **Smooth repetitions** on or off independently.
+- On supported browsers, use **On-device recognition** in Settings. A speech pack may need to be downloaded first.
+- For meetings, see the [virtual audio setup guide](docs/USER_MANUAL.md#use-fluentcall-in-a-meeting). The website plays sound through your audio output. Connecting that sound to a meeting microphone requires separate routing.
+
+## Privacy and limitations
+
+FluentCall keeps the transcript in the current tab. It has no application server, account system, transcript database, or recording history. Your browser may send audio to a recognition service, and some playback voices process text online. See [speech and privacy](docs/USER_MANUAL.md#privacy-and-troubleshooting) before using sensitive material.
+
+The browser transcribes speech. Local text rules handle common fillers, repeated starts, and repeated phrases of up to four words. Those rules can change emphasis or meaning. Check names, numbers, and intentional repetition before sharing. Playback uses a synthetic voice. The app does not clone your voice or connect directly to phone calls.
+
+If recognition is unavailable, enter text in **Original**. If a voice is unavailable, you can still read and copy the result. [Troubleshooting and support](docs/USER_MANUAL.md#privacy-and-troubleshooting) covers permissions, network issues, voice selection, and feedback.
 
 ## Run locally
 
-From the repository root, run:
+The repository root contains the complete static app. No build or API credentials are required. With Python 3 installed, run these commands in a terminal.
 
-```bash
-python -m http.server 8000
+```sh
+git clone https://github.com/Aayussh12/FluentCall.git
+cd FluentCall
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open http://localhost:8000.
+Open [localhost on port 8000](http://127.0.0.1:8000/) in Chrome. On Windows, use `py` if that is your Python launcher. Use HTTPS for a public deployment.
 
-## Deploy with GitHub Pages
+## Test and publish
 
-The workflow at `.github/workflows/pages.yml` deploys the repository root whenever code is pushed to `main`.
+From the repository root, use Node.js 24 or later to run the built-in test runner.
 
-1. Open **Settings → Pages**.
-2. Under **Build and deployment**, choose **GitHub Actions**.
-3. Push to `main` or run the workflow manually from **Actions**.
-4. Once deployment succeeds, visit the Pages URL above.
+```sh
+node --test tests/smooth.test.cjs tests/sessions.test.cjs
+```
 
-## Important limitations
+The tests cover cleanup examples, user preferences, and simulated speech sessions. A real-device check still matters. Try the sample, type a repeated phrase, dictate with Auto-play on and off, then stop, review, and clear.
 
-- This is an early browser prototype, not a real-time phone-call processor.
-- Text cleanup uses simple deterministic rules, not a trained AI model. It may remove meaningful repetitions; review every suggestion.
-- Speech recognition support and accuracy vary by browser, language, accent, device, and network.
-- Speech playback uses a system/browser voice. This version does not clone or preserve a speaker's personal voice.
-- No WebRTC, VoIP, phone integration, or server-side streaming pipeline is included yet.
-- This is not a clinical tool and should not be used for emergencies or high-stakes communication.
+The [public Netlify app](https://fluentcall.netlify.app/) is a separate deployment. For a manual static release, upload the web files listed below at the root of the publish folder. A commit to this repository does not update that separate deployment.
 
-## Privacy
+The included [GitHub Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` or by manual dispatch. To publish on a fork, choose **Settings → Pages → Build and deployment → Source → GitHub Actions** and run the workflow. Check the deployment result in Actions before sharing its URL.
 
-Fluent Call does not include its own analytics or application server in this prototype. Microphone capture starts only after the user selects **Start listening**. Browser speech recognition may send audio to a browser vendor's service under that vendor's privacy policy.
+| Files | Purpose |
+| --- | --- |
+| `index.html`, `studio.css` | Voice studio interface and responsive layout |
+| `studio.js`, `smooth.js`, `wave.js` | Speech sessions, cleanup rules, and waveform |
+| `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Browser metadata and app icons |
+| `dm-sans.woff2`, `OFL.txt` | Bundled DM Sans typeface and license |
+| `tests/`, `tools/`, `docs/` | Tests, icon generator, and user guides. Optional for manual hosting. |
 
-## Roadmap
+## Feedback and license
 
-- [ ] More robust, user-controlled disfluency detection.
-- [ ] Multilingual support and personal settings.
-- [ ] Streaming speech pipeline with latency measurement.
-- [ ] Consent-based voice personalization research.
-- [ ] WebRTC call integration after privacy, safety, and reliability testing.
+[Report a problem](https://github.com/Aayussh12/FluentCall/issues) with the browser, operating system, and a made-up sentence that demonstrates it. Leave out private recordings and transcripts.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
+Project code is covered by the [MIT license](LICENSE). DM Sans is distributed under the [SIL Open Font License](OFL.txt).
